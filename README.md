@@ -156,6 +156,33 @@ Verify the bundled Paladin weight:
 sha256sum -c WEIGHTS.sha256
 ```
 
+## 🗡️ Sword: pan-cancer spatial-multi-omics foundation model
+
+The [`sword/`](sword/README.md) directory contains the training, inference and
+downstream-analysis code for **Sword**, the tabular-attention transformer
+trained by masked-feature reconstruction that integrates Paladin patch-level
+predictions across the four TCGA cancer types (BRCA, COAD, ESCA, PRAD) into a
+pan-cancer spatial-multi-omics landscape. Sword powers Figures 5 and 6 of the
+Paladin manuscript: pan-cancer niche discovery, tumour-state classification vs
+MOFA (within-cohort and leave-one-cancer-out), BRCA grade + overall-survival
+modelling, MESA niche co-occurrence networks, and per-patient
+CNV-progression trajectories.
+
+Layout at a glance:
+
+```
+sword/
+├── model/mm_stack.py    # MMPatchSTACK: dual-attention transformer
+└── scripts/             # training, extraction, niche discovery,
+                         # classification, grade / survival, MESA, CNV
+```
+
+Set the three environment variables (`SWORD_ROOT`, `PALADIN_DATA`,
+`PALADIN_PRED_ROOT`) as documented in [`sword/README.md`](sword/README.md)
+before running any script. Training uses four H200 GPUs (`torchrun`,
+bfloat16, DDP) for roughly three hours on the 20.5 M-patch corpus; every
+downstream figure runs on a single CPU/GPU.
+
 ## 🙏 Acknowledgments
 
 Paladin uses
