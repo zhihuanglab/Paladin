@@ -4,6 +4,10 @@
 
 <h1 align="center">Paladin: A foundation model for pathomics</h1>
 
+<p align="center">
+  <em>"The Paladin, also known as the Knight of Light, is an incarnation of a warrior of light that has been blessed by the spirits."</em>
+</p>
+
 Paladin is an end-to-end pipeline that predicts spatial and slide-level omics
 directly from a raw whole-slide image (WSI).
 
@@ -200,15 +204,26 @@ GPUs, and every downstream analysis runs on a single CPU/GPU.
 
 ## 🙏 Acknowledgments
 
-Paladin uses
-[H-optimus-0](https://huggingface.co/bioptimus/H-optimus-0), developed by
-[Bioptimus](https://github.com/bioptimus/releases/tree/main/models/h-optimus/v0),
-as its histopathology image encoder. We gratefully acknowledge the H-optimus-0
-authors and contributors for releasing the pretrained model and supporting the
-computational pathology community. Users should also follow the upstream model's
-access conditions, license, and citation guidance.
+- **H-optimus-0.** Paladin uses
+  [H-optimus-0](https://huggingface.co/bioptimus/H-optimus-0), developed by
+  [Bioptimus](https://github.com/bioptimus/releases/tree/main/models/h-optimus/v0),
+  as its histopathology image encoder. We gratefully acknowledge its authors and
+  contributors for releasing the pretrained model. Users should follow the
+  upstream model's access conditions, license, and citation guidance.
 
-Sword adapts the tabular-attention transformer and masked-reconstruction
-training recipe of [STACK](https://github.com/ArcInstitute/stack), developed by
-Arc Institute. We thank the Arc Institute team for open-sourcing
-STACK and enabling this pan-cancer spatial extension.
+- **HEST.** We thank the Mahmood Lab for developing and releasing
+  [HEST-1k and the HEST-Library](https://github.com/mahmoodlab/hest), including
+  paired H&E histology and spatial transcriptomics data, data-processing tools,
+  and benchmarking resources for the computational pathology community.
+
+- **The Cancer Genome Atlas.** We acknowledge
+  [The Cancer Genome Atlas (TCGA)](https://www.cancer.gov/ccg/research/genome-sequencing/tcga)
+  Research Network, the National Cancer Institute, the National Human Genome
+  Research Institute, and all contributing participants and institutions for
+  the multi-omic and histopathology resources that enabled this work.
+
+- **STACK.** Sword adapts the tabular-attention transformer and
+  masked-reconstruction training recipe of
+  [STACK](https://github.com/ArcInstitute/stack), developed by Arc Institute. We
+  thank the Arc Institute team for open-sourcing STACK and enabling this
+  pan-cancer spatial extension.
