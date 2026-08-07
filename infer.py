@@ -164,7 +164,7 @@ def write_predictions(
             )
             columns = int(task["out_dim"])
             patch_datasets[name] = group.create_dataset(
-                "central_order_patch_prediction",
+                "patch_values",
                 **dataset_options(n_patches, columns, compression),
             )
             feature_names = omics_names[task["head_group"]]
@@ -204,8 +204,8 @@ def write_predictions(
 
         for task in tasks:
             name = task["name"]
-            slide_prediction = (accumulated[name] / n_patches).astype(np.float32)
-            tasks_group[name].create_dataset("slide_prediction", data=slide_prediction)
+            slide_values = (accumulated[name] / n_patches).astype(np.float32)
+            tasks_group[name].create_dataset("slide_values", data=slide_values)
 
         # Convenience layout. HDF5 hard links avoid duplicating the prediction arrays.
         omics_group = handle.create_group("omics")
@@ -216,7 +216,7 @@ def write_predictions(
         mif_group["codex_protein"] = patch_datasets["codex_protein"]
         for task in tasks:
             if task.get("json_modality") == "bulk":
-                bulk_group[task["name"]] = tasks_group[task["name"]]["slide_prediction"]
+                bulk_group[task["name"]] = tasks_group[task["name"]]["slide_values"]
 
     del model
     if device.startswith("cuda"):

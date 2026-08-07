@@ -49,8 +49,8 @@ The default patch edge is 128 micrometers, matching the reference CPTAC
 
 ```text
 /coords                                             [N, 2] int64
-/tasks/<task>/central_order_patch_prediction        [N, D] float16
-/tasks/<task>/slide_prediction                      [D] float32
+/tasks/<task>/patch_values                          [N, D] float16
+/tasks/<task>/slide_values                          [D] float32
 /tasks/<task>/feature_names                         [D] string
 /omics/st/rnaseq_st                                 [N, 4048] hard link
 /omics/mif/codex_protein                            [N, 73] hard link
