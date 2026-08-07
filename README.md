@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="Paladin_icon.png" alt="Paladin project icon" width="160">
-</p>
-
 <h1 align="center">Paladin: A foundation model for pathomics</h1>
 
 > *“The Paladin, also known as the Knight of Light, is an incarnation of a
