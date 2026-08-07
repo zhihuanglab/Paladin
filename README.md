@@ -1,7 +1,15 @@
 # Paladin Inference
 
-This is a self-contained pipeline that predicts omics directly from a raw
-whole-slide image.
+Paladin is an end-to-end pipeline that predicts spatial and slide-level omics
+directly from a raw whole-slide image (WSI).
+
+## Overview
+
+![Paladin inference workflow](Paladin_overview.png)
+
+The workflow detects tissue, extracts H-optimus-0 patch embeddings, incorporates
+local spatial context from each patch's eight nearest neighbors, and predicts
+multiple omics modalities at patch and slide level.
 
 The pipeline:
 
@@ -84,6 +92,5 @@ hf download bioptimus/H-optimus-0 config.json pytorch_model.bin \
 Verify the bundled Paladin weight:
 
 ```bash
-cd /data/UltraOmics/Paladin_infer
 sha256sum -c WEIGHTS.sha256
 ```
