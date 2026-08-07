@@ -158,6 +158,12 @@ sha256sum -c WEIGHTS.sha256
 
 ## 🗡️ Sword: pan-cancer spatial-multi-omics foundation model
 
+> *"A knight is only as sharp as the sword he wields."*
+
+If Paladin is the knight who reads each whole-slide image, Sword is the blade
+it draws to cut through 20 million patches of pan-cancer molecular structure
+in a single sweep.
+
 The [`sword/`](sword/README.md) directory contains the training, inference and
 downstream-analysis code for **Sword**, the tabular-attention transformer
 trained by masked-feature reconstruction that integrates Paladin patch-level
@@ -192,3 +198,13 @@ as its histopathology image encoder. We gratefully acknowledge the H-optimus-0
 authors and contributors for releasing the pretrained model and supporting the
 computational pathology community. Users should also follow the upstream model's
 access conditions, license, and citation guidance.
+
+Sword adapts the tabular-attention transformer and masked-reconstruction
+training recipe of **STACK**, developed by
+[Arc Institute](https://github.com/ArcInstitute/stack). The dual-attention
+`TabularAttentionLayer`, the sliced-Wasserstein latent regulariser, and the
+per-view rectangular masking pattern are inherited from that codebase; Sword
+extends them with per-modality module tokenisers, 2-D spatial positional
+encoding over patch coordinates, and a joint `L=15` bottleneck that aligns
+with the MOFA baseline. We thank the Arc Institute team for open-sourcing
+STACK and enabling this pan-cancer spatial extension.

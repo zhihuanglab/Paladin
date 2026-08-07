@@ -181,6 +181,16 @@ python scripts/spatial_scatter_prototypes_by_cnv.py            # Fig 6b
   recovered post-hoc by streaming ridge regression of the z-scored predictions
   onto `Z`.
 
+## 🙏 Acknowledgment
+
+Sword's model architecture builds on the tabular-attention transformer and
+masked-reconstruction training recipe of **STACK**, released by
+[Arc Institute](https://github.com/ArcInstitute/stack). The
+`TabularAttentionLayer` used inside `mm_stack.py`, the sliced-Wasserstein
+latent regulariser, and the per-view rectangular masking pattern come from
+STACK; Sword extends them with per-modality module tokenisers, a 2-D spatial
+positional encoding over patch coordinates, and a joint `L=15` bottleneck.
+
 ## 📚 Citation
 
 See the top-level [Paladin README](../README.md) for the full citation.
