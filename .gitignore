@@ -1,0 +1,5 @@
+weights/H-optimus-0/
+outputs/
+__pycache__/
+*.py[cod]
+

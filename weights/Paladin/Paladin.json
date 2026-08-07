@@ -1,0 +1,105 @@
+{
+  "model_name": "Paladin",
+  "feature_encoder": "H-optimus-0",
+  "central_order": null,
+  "network_config": {
+    "grid_input_dim": 3072,
+    "head_hidden": 1024,
+    "bulk_enable_sampling": true,
+    "bulk_chunk_size": 1024,
+    "num_experts": 4,
+    "expert_rank": 128,
+    "source_gate_init": 0.0,
+    "st_chain_rank": 128,
+    "st_chain_gate_init": 0.0,
+    "gate_temperature": 1,
+    "gate_hidden": null,
+    "alpha_max": 1.0,
+    "alpha_exp_k": 0.0,
+    "alpha_warmup_iters": 1
+  },
+  "tasks_config": [
+    {
+      "name": "vaf_bulk",
+      "type": "regression",
+      "json_modality": "bulk",
+      "target_key": "vaf",
+      "out_dim": 3525,
+      "head_group": "vaf_shared",
+      "final_activation": "sigmoid",
+      "extra_head": false
+    },
+    {
+      "name": "rnaseq_bulk",
+      "type": "regression",
+      "json_modality": "bulk",
+      "target_key": "rnaseq",
+      "out_dim": 4048,
+      "head_group": "rna_shared",
+      "final_activation": "none",
+      "extra_head": true,
+      "extra_head_activation": "softplus"
+    },
+    {
+      "name": "cnv_bulk",
+      "type": "regression",
+      "json_modality": "bulk",
+      "target_key": "cnv",
+      "out_dim": 4033,
+      "head_group": "cnv_shared",
+      "final_activation": "none",
+      "extra_head": false
+    },
+    {
+      "name": "methy_bulk",
+      "type": "regression",
+      "json_modality": "bulk",
+      "target_key": "dnamethylation",
+      "out_dim": 7387,
+      "head_group": "methy_shared",
+      "final_activation": "none",
+      "extra_head": false
+    },
+    {
+      "name": "mirna_bulk",
+      "type": "regression",
+      "json_modality": "bulk",
+      "target_key": "mirna",
+      "out_dim": 743,
+      "head_group": "mirna_shared",
+      "final_activation": "none",
+      "extra_head": false
+    },
+    {
+      "name": "rnaseq_st",
+      "type": "regression",
+      "json_modality": "st",
+      "target_key": "patch_expression_paths",
+      "target_h5_key": "gene_expression",
+      "out_dim": 4048,
+      "head_group": "rna_shared",
+      "final_activation": "none",
+      "extra_head": true,
+      "extra_head_activation": "softplus",
+      "loss_type": ["cosine", "mse_log"],
+      "loss_weights": {"cosine": 1, "mse_log": 0.1},
+      "cosine_group_size": 256,
+      "eval_output_activation": "relu"
+    },
+    {
+      "name": "codex_protein",
+      "type": "regression",
+      "json_modality": "codex",
+      "target_key": "expression_path",
+      "target_h5_key": "expr",
+      "out_dim": 73,
+      "head_group": "protein_shared",
+      "final_activation": "none",
+      "extra_head": false,
+      "loss_type": ["cosine", "mse_log"],
+      "loss_weights": {"cosine": 1, "mse_log": 0.1},
+      "cosine_group_size": 128,
+      "eval_output_activation": "relu"
+    }
+  ]
+}
