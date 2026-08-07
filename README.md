@@ -2,12 +2,12 @@
   <img src="Paladin_icon.png" alt="Paladin project icon" width="160">
 </p>
 
-<h1 align="center">Paladin</h1>
+<h1 align="center">Paladin: A foundation model for pathomics</h1>
 
 Paladin is an end-to-end pipeline that predicts spatial and slide-level omics
 directly from a raw whole-slide image (WSI).
 
-## Overview
+## 🎬 Overview
 
 ![Paladin inference workflow](Paladin_overview.svg)
 
@@ -24,7 +24,7 @@ The pipeline:
 4. Runs the bundled Paladin model to predict seven omics heads.
 5. Applies ReLU to `rnaseq_st` and `codex_protein` (mIF) by default.
 
-## Quick start
+## 🚀 Quick Start
 
 ```bash
 GPU=3 bash run_paladin_infer.sh /path/to/slide.svs
@@ -57,7 +57,7 @@ The default patch edge is 128 micrometers, matching the reference CPTAC
 `20x_256px` workflow. If MPP metadata is unavailable, the fallback is
 0.5 micrometers per pixel. Override it with `--default-mpp`.
 
-## Output H5 layout
+## 📦 Output H5 Layout
 
 ```text
 /coords                                             [N, 2] int64
@@ -73,7 +73,7 @@ All seven heads retain patch-level predictions. The bulk group also exposes
 the patch mean as a slide-level prediction. The spatial ST and mIF predictions
 are nonnegative by default.
 
-## Predicted omics and feature names
+## 🧬 Predicted Omics and Feature Names
 
 Paladin has seven prediction tasks. The five `*_bulk` tasks are trained against
 slide-level bulk-omics targets; their primary output is `slide_values`. The
@@ -130,7 +130,7 @@ with h5py.File("outputs/slide.Paladin.h5", "r") as h5:
     coords = h5["coords"][:]
 ```
 
-## Dependencies
+## ⚙️ Installation and Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -155,3 +155,13 @@ Verify the bundled Paladin weight:
 ```bash
 sha256sum -c WEIGHTS.sha256
 ```
+
+## 🙏 Acknowledgments
+
+Paladin uses
+[H-optimus-0](https://huggingface.co/bioptimus/H-optimus-0), developed by
+[Bioptimus](https://github.com/bioptimus/releases/tree/main/models/h-optimus/v0),
+as its histopathology image encoder. We gratefully acknowledge the H-optimus-0
+authors and contributors for releasing the pretrained model and supporting the
+computational pathology community. Users should also follow the upstream model's
+access conditions, license, and citation guidance.
