@@ -1,4 +1,8 @@
-# Paladin Inference
+<p align="center">
+  <img src="Paladin_icon.png" alt="Paladin project icon" width="160">
+</p>
+
+<h1 align="center">Paladin Inference</h1>
 
 Paladin is an end-to-end pipeline that predicts spatial and slide-level omics
 directly from a raw whole-slide image (WSI).
