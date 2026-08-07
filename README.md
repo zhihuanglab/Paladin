@@ -5,7 +5,7 @@ directly from a raw whole-slide image (WSI).
 
 ## Overview
 
-![Paladin inference workflow](Paladin_overview.png)
+![Paladin inference workflow](Paladin_overview.svg)
 
 The workflow detects tissue, extracts H-optimus-0 patch embeddings, incorporates
 local spatial context from each patch's eight nearest neighbors, and predicts
