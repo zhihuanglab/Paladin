@@ -156,38 +156,46 @@ Verify the bundled Paladin weight:
 sha256sum -c WEIGHTS.sha256
 ```
 
-## 🗡️ Sword: pan-cancer spatial-multi-omics foundation model
+## 🗡️ Sword: turn Paladin predictions into spatial-multi-omic structure
 
 > *"A knight is only as sharp as the sword he wields."*
 
 If Paladin is the knight who reads each whole-slide image, Sword is the blade
-it draws to cut through 20 million patches of pan-cancer molecular structure
-in a single sweep.
+it draws to cut a folder of `.Paladin.h5` predictions into a joint spatial
+representation you can cluster, visualise, and probe for clinical signal.
 
-The [`sword/`](sword/README.md) directory contains the training, inference and
-downstream-analysis code for **Sword**, the tabular-attention transformer
-trained by masked-feature reconstruction that integrates Paladin patch-level
-predictions across the four TCGA cancer types (BRCA, COAD, ESCA, PRAD) into a
-pan-cancer spatial-multi-omics landscape. Sword powers Figures 5 and 6 of the
-Paladin manuscript: pan-cancer niche discovery, tumour-state classification vs
-MOFA (within-cohort and leave-one-cancer-out), BRCA grade + overall-survival
-modelling, MESA niche co-occurrence networks, and per-patient
-CNV-progression trajectories.
+The [`sword/`](sword/README.md) directory ships a full workflow for consuming
+Paladin's five molecular layers (RNA, DNA methylation, CNV, microRNA, CODEX
+protein) across any set of newly-inferred slides:
+
+- **Train** a tabular-attention transformer with masked-feature reconstruction
+  and 2-D spatial positional encoding on your Paladin prediction corpus
+  (single-GPU or DDP), and
+- **Extract** a per-patch factor matrix `Z ∈ ℝ^{N × 15}` (plus per-view
+  loadings `W_v`) into a MOFA-compatible HDF5.
+
+The bundled downstream scripts run niche discovery, tumour-state
+classification, grade / survival modelling, spatial co-occurrence and
+progression-trajectory analysis directly on top of `Z`. Nothing is
+hardcoded to a specific cohort — point three environment variables
+(`SWORD_ROOT`, `PALADIN_DATA`, `PALADIN_PRED_ROOT`) at your own Paladin
+inference outputs and everything runs.
 
 Layout at a glance:
 
 ```
 sword/
-├── model/mm_stack.py    # MMPatchSTACK: dual-attention transformer
-└── scripts/             # training, extraction, niche discovery,
-                         # classification, grade / survival, MESA, CNV
+├── environment.yml       # conda env (recommended: cuML + torch cu121)
+├── requirements.txt      # pip fallback
+├── model/mm_stack.py     # MMPatchSTACK — dual-attention transformer
+└── scripts/              # training, extraction, niche discovery,
+                          # classification, survival, MESA, trajectory
 ```
 
-Set the three environment variables (`SWORD_ROOT`, `PALADIN_DATA`,
-`PALADIN_PRED_ROOT`) as documented in [`sword/README.md`](sword/README.md)
-before running any script. Training uses four H200 GPUs (`torchrun`,
-bfloat16, DDP) for roughly three hours on the 20.5 M-patch corpus; every
-downstream figure runs on a single CPU/GPU.
+See [`sword/README.md`](sword/README.md) for the full install and
+train → extract → analyse recipe. Training scales linearly with corpus size;
+a 20 M-patch multi-cohort run finishes in about three hours on four H200
+GPUs, and every downstream analysis runs on a single CPU/GPU.
 
 ## 🙏 Acknowledgments
 

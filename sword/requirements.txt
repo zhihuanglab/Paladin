@@ -1,0 +1,38 @@
+# Sword — pip requirements for Paladin-prediction analysis
+#
+# The GPU stack expects CUDA 12.1+. If cuML / cupy fail to install with pip,
+# use environment.yml instead (RAPIDS is best installed via conda).
+
+# --- deep learning core ---
+torch==2.5.1
+# xformers is optional; the model works without it but attention is slower.
+# xformers==0.0.28.post3
+
+# --- tensor / numerics ---
+numpy>=1.26,<3
+scipy>=1.15
+pandas>=2.3
+h5py>=3.15
+scikit-learn>=1.5
+scikit-survival>=0.23
+lifelines>=0.30
+imbalanced-learn>=0.13
+
+# --- linear-factor baseline (MOFAFLEX) ---
+mofaflex==0.1.2
+pyro-ppl>=1.9
+
+# --- GPU acceleration (recommend conda install instead) ---
+cuml-cu12>=25.10
+cupy-cuda12x>=13.6
+umap-learn>=0.5
+
+# --- spatial hotspot + circos ---
+mesa-py==0.1.2
+networkx>=3
+
+# --- plotting ---
+matplotlib>=3.10
+
+# --- fetching public survival labels ---
+requests>=2.32

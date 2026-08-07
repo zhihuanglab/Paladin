@@ -1,0 +1,52 @@
+# Recommended conda environment for Sword.
+#
+# Usage:
+#   conda env create -f environment.yml
+#   conda activate sword
+#
+# Assumes CUDA 12.1+ drivers on the host. Do not mix with an existing torch
+# install — this yaml pins torch to the cu121 wheels.
+
+name: sword
+channels:
+  - rapidsai
+  - conda-forge
+  - nvidia
+  - pytorch
+dependencies:
+  - python=3.11
+  # RAPIDS GPU stack (cuML k-means + UMAP)
+  - cuml=25.10
+  - cupy=13.6
+  - libcuml=25.10
+  - rmm=25.10
+  # tensor / numerics
+  - numpy>=1.26,<3
+  - scipy>=1.15
+  - pandas>=2.3
+  - h5py>=3.15
+  - scikit-learn>=1.5
+  - networkx>=3
+  # plotting
+  - matplotlib>=3.10
+  # pip-installed leaves
+  - pip
+  - pip:
+      # PyTorch + CUDA 12.1 wheels
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.5.1+cu121
+      # optional but recommended for fast attention
+      # - xformers==0.0.28.post3
+      # survival + imbalance
+      - scikit-survival>=0.23
+      - lifelines>=0.30
+      - imbalanced-learn>=0.13
+      # linear-factor baseline
+      - mofaflex==0.1.2
+      - pyro-ppl>=1.9
+      # UMAP CPU fallback (cuML UMAP handles GPU path)
+      - umap-learn>=0.5
+      # spatial hotspot + circos
+      - mesa-py==0.1.2
+      # public survival label fetcher
+      - requests>=2.32
