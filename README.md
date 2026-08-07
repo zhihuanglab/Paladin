@@ -158,7 +158,8 @@ sha256sum -c WEIGHTS.sha256
 
 ## 🗡️ Sword: turn Paladin predictions into spatial-multi-omic structure
 
-> *"A knight is only as sharp as the sword he wields."*
+> *“A hero is only as good as his weapon.”
+— Hercules (1997)*
 
 If Paladin is the knight who reads each whole-slide image, Sword is the blade
 it draws to cut a folder of `.Paladin.h5` predictions into a joint spatial
