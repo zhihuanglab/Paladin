@@ -209,11 +209,6 @@ computational pathology community. Users should also follow the upstream model's
 access conditions, license, and citation guidance.
 
 Sword adapts the tabular-attention transformer and masked-reconstruction
-training recipe of **STACK**, developed by
-[Arc Institute](https://github.com/ArcInstitute/stack). The dual-attention
-`TabularAttentionLayer`, the sliced-Wasserstein latent regulariser, and the
-per-view rectangular masking pattern are inherited from that codebase; Sword
-extends them with per-modality module tokenisers, 2-D spatial positional
-encoding over patch coordinates, and a joint `L=15` bottleneck that aligns
-with the MOFA baseline. We thank the Arc Institute team for open-sourcing
+training recipe of [STACK](https://github.com/ArcInstitute/stack), developed by
+Arc Institute. We thank the Arc Institute team for open-sourcing
 STACK and enabling this pan-cancer spatial extension.
