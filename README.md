@@ -73,6 +73,63 @@ All seven heads retain patch-level predictions. The bulk group also exposes
 the patch mean as a slide-level prediction. The spatial ST and mIF predictions
 are nonnegative by default.
 
+## Predicted omics and feature names
+
+Paladin has seven prediction tasks. The five `*_bulk` tasks are trained against
+slide-level bulk-omics targets; their primary output is `slide_values`. The
+`rnaseq_st` and `codex_protein` tasks are spatial outputs; their primary output
+is `patch_values`, with row `i` corresponding to `/coords[i]`.
+
+| Task | Primary level | Features | Predicted target | `feature_names` format and examples |
+| --- | --- | ---: | --- | --- |
+| `vaf_bulk` | Slide | 3,525 | Gene-level variant allele fraction (VAF) | Gene symbols: `TP53`, `PIK3CA`, `LRP1B` |
+| `rnaseq_bulk` | Slide | 4,048 | Bulk RNA expression | `<gene symbol>\|<Entrez ID>`: `A1BG\|1`, `A1CF\|29974` |
+| `cnv_bulk` | Slide | 4,033 | Gene-level copy-number variation (CNV) | Gene symbols: `GNB1`, `NADK`, `PRDM16` |
+| `methy_bulk` | Slide | 7,387 | DNA methylation | CpG probe IDs: `cg12374721`, `cg20916523` |
+| `mirna_bulk` | Slide | 743 | miRNA expression | Human miRNA IDs: `hsa-let-7a-5p`, `hsa-miR-21-5p` |
+| `rnaseq_st` | Patch | 4,048 | Spatial RNA expression | Same features and column order as `rnaseq_bulk` |
+| `codex_protein` | Patch | 73 | CODEX/mIF protein-marker abundance | Marker labels: `BCL2`, `CD20`, `CD31`, `TIGIT` |
+
+The complete ordered names are embedded in every output at
+`/tasks/<task>/feature_names`. The same lists are also available in
+[weights/Paladin/omics_names.json](weights/Paladin/omics_names.json). RNA labels
+with an unknown gene symbol use
+`?` before the separator, for example `?|340602`; the Entrez ID still identifies
+the feature. Treat every label as an exact string rather than silently changing
+capitalization or aliases.
+
+For every task:
+
+- `patch_values[i, j]` is the prediction for patch `/coords[i]` and feature
+  `feature_names[j]`.
+- `slide_values[j]` is the mean of `patch_values[:, j]` across all retained
+  tissue patches.
+- For the five bulk tasks, use `slide_values` as the main prediction. Their
+  `patch_values` are per-patch model outputs, not measured spatial bulk assays.
+- For `rnaseq_st` and `codex_protein`, use `patch_values` with `/coords` to make
+  spatial maps. Their `slide_values` are optional whole-slide summaries.
+
+The VAF head is bounded to `[0, 1]`. ReLU is applied to `rnaseq_st` and
+`codex_protein`, so these two outputs are nonnegative. No inverse normalization
+or conversion to assay-native units is performed for RNA, CNV, methylation,
+miRNA, or protein outputs; do not interpret them automatically as raw counts,
+log2 copy number, methylation beta values, or fluorescence intensity.
+
+Read a prediction by its feature name instead of assuming a column index:
+
+```python
+import h5py
+
+with h5py.File("outputs/slide.Paladin.h5", "r") as h5:
+    task = h5["tasks/rnaseq_st"]
+    names = task["feature_names"].asstr()[:]
+    column = {name: i for i, name in enumerate(names)}["A1BG|1"]
+
+    spatial_a1bg = task["patch_values"][:, column]
+    slide_mean_a1bg = task["slide_values"][column]
+    coords = h5["coords"][:]
+```
+
 ## Dependencies
 
 ```bash
