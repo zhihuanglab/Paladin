@@ -4,9 +4,8 @@
 
 <h1 align="center">Paladin: A foundation model for pathomics</h1>
 
-<p align="center">
-  <em>"The Paladin, also known as the Knight of Light, is an incarnation of a warrior of light that has been blessed by the spirits."</em>
-</p>
+> *“The Paladin, also known as the Knight of Light, is an incarnation of a
+> warrior of light that has been blessed by the spirits.”*
 
 Paladin is an end-to-end pipeline that predicts spatial and slide-level omics
 directly from a raw whole-slide image (WSI).
