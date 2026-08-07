@@ -14,9 +14,10 @@ directly from a raw whole-slide image (WSI).
 
 ![Paladin inference workflow](Paladin_overview.svg)
 
-The workflow detects tissue, extracts H-optimus-0 patch embeddings, incorporates
-local spatial context from each patch's eight nearest neighbors, and predicts
-multiple omics modalities at patch and slide level.
+The workflow detects tissue, extracts
+[H-optimus-0](https://huggingface.co/bioptimus/H-optimus-0) patch embeddings,
+incorporates local spatial context from each patch's eight nearest neighbors,
+and predicts multiple omics modalities at patch and slide level.
 
 The pipeline:
 
