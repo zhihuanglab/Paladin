@@ -84,13 +84,16 @@ The default patch edge is 128 micrometers, matching the reference CPTAC
 The executed
 [`TCGA_COAD_CNV_demo.ipynb`](examples/TCGA_COAD_CNV_demo.ipynb) notebook uses
 the same representative COAD slide as the reference CNV analysis. It shows the
-inference command, validates the H5 schema, computes patch-level mean absolute
-CNV across all 4,033 CNV features, and visualizes a user-selected signed CNV
-gene (`TP53` by default).
+inference command, validates the H5 schema, and presents the H&E WSI alongside
+an external reference tumor mask, patch-level mean absolute CNV across all
+4,033 CNV features, and a user-selected signed CNV gene (`TP53` by default).
+The tumor mask is included for spatial context and is not a Paladin prediction
+or part of the default output H5.
 
 ![TCGA-COAD Paladin CNV example](examples/figures/tcga_coad_cnv_example.png)
 
-The 2.76 GB SVS and validated Paladin H5 are versioned under
+The 2.76 GB SVS, validated Paladin H5, and tumor-annotation provenance files
+are versioned under
 [`examples/tcga_coad/`](https://huggingface.co/zhihuanglab/Paladin/tree/main/examples/tcga_coad)
 on Hugging Face. See [`examples/README.md`](examples/README.md) for usage and
 data-handling details.
