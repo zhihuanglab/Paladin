@@ -6,6 +6,14 @@
 Paladin is an end-to-end pipeline that predicts spatial and slide-level omics
 directly from a raw whole-slide image (WSI).
 
+## 🔗 Project repositories
+
+- [GitHub](https://github.com/zhihuanglab/Paladin) is the canonical source for
+  code, documentation, and executable examples.
+- [Hugging Face](https://huggingface.co/zhihuanglab/Paladin) stores the Paladin
+  checkpoint and versioned example assets. Large WSI and H5 files are not
+  duplicated in Git.
+
 ## 🎬 Overview
 
 ![Paladin inference workflow](Paladin_overview.svg)
@@ -27,6 +35,20 @@ The pipeline:
 ## 🚀 Quick Start
 
 ```bash
+pip install -r requirements.txt
+
+# Download the Paladin checkpoint and its exact configuration/vocabulary.
+hf auth login  # only needed when the HF repository requires authentication
+hf download zhihuanglab/Paladin \
+  weights/Paladin/Paladin.pth \
+  weights/Paladin/Paladin.json \
+  weights/Paladin/omics_names.json \
+  --local-dir .
+
+# Download the gated H-optimus-0 encoder after accepting its access terms.
+hf download bioptimus/H-optimus-0 config.json pytorch_model.bin \
+  --local-dir weights/H-optimus-0
+
 GPU=3 bash run_paladin_infer.sh /path/to/slide.svs
 ```
 
@@ -56,6 +78,22 @@ GPU=3 bash run_paladin_infer.sh slide.svs result.h5 \
 The default patch edge is 128 micrometers, matching the reference CPTAC
 `20x_256px` workflow. If MPP metadata is unavailable, the fallback is
 0.5 micrometers per pixel. Override it with `--default-mpp`.
+
+## 📓 End-to-end TCGA-COAD example
+
+The executed
+[`TCGA_COAD_CNV_demo.ipynb`](examples/TCGA_COAD_CNV_demo.ipynb) notebook uses
+the same representative COAD slide as the reference CNV analysis. It shows the
+inference command, validates the H5 schema, computes patch-level mean absolute
+CNV across all 4,033 CNV features, and visualizes a user-selected signed CNV
+gene (`TP53` by default).
+
+![TCGA-COAD Paladin CNV example](examples/figures/tcga_coad_cnv_example.png)
+
+The 2.76 GB SVS and validated Paladin H5 are versioned under
+[`examples/tcga_coad/`](https://huggingface.co/zhihuanglab/Paladin/tree/main/examples/tcga_coad)
+on Hugging Face. See [`examples/README.md`](examples/README.md) for usage and
+data-handling details.
 
 ## 📦 Output H5 Layout
 
@@ -133,7 +171,10 @@ with h5py.File("outputs/slide.Paladin.h5", "r") as h5:
 pip install -r requirements.txt
 ```
 
-The system OpenSlide library is also required. The Paladin weights are bundled.
+The system OpenSlide library is also required. Paladin weights are hosted in
+the [Hugging Face model repository](https://huggingface.co/zhihuanglab/Paladin)
+rather than duplicated in Git; the Quick Start command downloads them into the
+paths expected by `infer.py`.
 
 H-optimus-0 is not stored in this repository. Before the first run, request
 access to the gated
@@ -141,7 +182,6 @@ access to the gated
 authenticate with Hugging Face, and download its files into the expected path:
 
 ```bash
-python -m pip install -U "huggingface_hub[cli]"
 hf auth login
 hf download bioptimus/H-optimus-0 config.json pytorch_model.bin \
   --local-dir weights/H-optimus-0

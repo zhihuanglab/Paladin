@@ -1,0 +1,8 @@
+h5py>=3.8
+huggingface_hub>=0.35
+matplotlib>=3.7
+numpy>=1.24
+openslide-python>=1.3
+nbconvert>=7.0
+nbformat>=5.9
+jupyterlab>=4.0

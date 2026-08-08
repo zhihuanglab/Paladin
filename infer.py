@@ -142,7 +142,8 @@ def write_predictions(
     with h5py.File(temporary_output, "w") as handle:
         handle.attrs["model"] = "Paladin"
         handle.attrs["feature_encoder"] = "H-optimus-0"
-        handle.attrs["source_wsi"] = str(wsi)
+        # Store a portable identifier rather than a machine-specific absolute path.
+        handle.attrs["source_wsi"] = wsi.name
         handle.attrs["num_patches"] = int(n_patches)
         handle.attrs["patch_px_level0"] = int(patch_px)
         handle.attrs["patch_um"] = float(patch_px * mpp)

@@ -1,5 +1,6 @@
 weights/H-optimus-0/
+weights/Paladin/*.pth
 outputs/
+examples/data/
 __pycache__/
 *.py[cod]
-
