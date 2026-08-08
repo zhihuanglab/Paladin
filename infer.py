@@ -207,17 +207,6 @@ def write_predictions(
             slide_values = (accumulated[name] / n_patches).astype(np.float32)
             tasks_group[name].create_dataset("slide_values", data=slide_values)
 
-        # Convenience layout. HDF5 hard links avoid duplicating the prediction arrays.
-        omics_group = handle.create_group("omics")
-        st_group = omics_group.create_group("st")
-        mif_group = omics_group.create_group("mif")
-        bulk_group = omics_group.create_group("bulk")
-        st_group["rnaseq_st"] = patch_datasets["rnaseq_st"]
-        mif_group["codex_protein"] = patch_datasets["codex_protein"]
-        for task in tasks:
-            if task.get("json_modality") == "bulk":
-                bulk_group[task["name"]] = tasks_group[task["name"]]["slide_values"]
-
     del model
     if device.startswith("cuda"):
         torch.cuda.empty_cache()

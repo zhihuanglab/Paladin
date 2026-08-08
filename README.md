@@ -64,14 +64,11 @@ The default patch edge is 128 micrometers, matching the reference CPTAC
 /tasks/<task>/patch_values                          [N, D] float16
 /tasks/<task>/slide_values                          [D] float32
 /tasks/<task>/feature_names                         [D] string
-/omics/st/rnaseq_st                                 [N, 4048] hard link
-/omics/mif/codex_protein                            [N, 73] hard link
-/omics/bulk/<task>                                  [D] hard link
 ```
 
-All seven heads retain patch-level predictions. The bulk group also exposes
-the patch mean as a slide-level prediction. The spatial ST and mIF predictions
-are nonnegative by default.
+All seven heads retain patch-level predictions and their patch mean as a
+slide-level prediction. The spatial ST and mIF predictions are nonnegative by
+default.
 
 ## 🧬 Predicted Omics and Feature Names
 
