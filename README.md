@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/zhihuanglab/Paladin"><img src="https://img.shields.io/badge/GitHub-Code-181717?logo=github&logoColor=white" alt="GitHub code"></a>
-  <a href="https://huggingface.co/zhihuanglab/Paladin"><img src="https://img.shields.io/badge/Hugging_Face-Model_Weights-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face model weights"></a>
+  <a href="https://huggingface.co/zhihuanglab/Paladin"><img src="https://img.shields.io/badge/Hugging_Face-Model_Request_Access-FFD21E?logo=huggingface&logoColor=black" alt="Request access to Hugging Face model weights"></a>
   <a href="https://huggingface.co/datasets/zhihuanglab/Paladin_TCGA_CPTAC_omics"><img src="https://img.shields.io/badge/Hugging_Face-TCGA_%26_CPTAC_Maps-FF9D00?logo=huggingface&logoColor=black" alt="Hugging Face TCGA and CPTAC spatial omics maps"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-PENN_Academic-8A1538" alt="PENN Academic Software License"></a>
 </p>
@@ -24,6 +24,7 @@ directly from a raw whole-slide image (WSI).
   Paladin checkpoint through Git LFS.
 - **[Hugging Face · Paladin model](https://huggingface.co/zhihuanglab/Paladin)**
   mirrors the Paladin checkpoint and stores versioned large example assets.
+  Hugging Face downloads require an approved access request and authentication.
   Large WSI and H5 files are not duplicated in Git.
 - **[Hugging Face · TCGA/CPTAC spatial omics maps](https://huggingface.co/datasets/zhihuanglab/Paladin_TCGA_CPTAC_omics)**
   distributes released patch-level Paladin inference results as ready-to-use
