@@ -4,6 +4,7 @@
   <a href="https://github.com/zhihuanglab/Paladin"><img src="https://img.shields.io/badge/GitHub-Code-181717?logo=github&logoColor=white" alt="GitHub code"></a>
   <a href="https://huggingface.co/zhihuanglab/Paladin"><img src="https://img.shields.io/badge/Hugging_Face-Model_Weights-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face model weights"></a>
   <a href="https://huggingface.co/datasets/zhihuanglab/Paladin_TCGA_CPTAC_omics"><img src="https://img.shields.io/badge/Hugging_Face-TCGA_%26_CPTAC_Maps-FF9D00?logo=huggingface&logoColor=black" alt="Hugging Face TCGA and CPTAC spatial omics maps"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-PENN_Academic-8A1538" alt="PENN Academic Software License"></a>
 </p>
 
 <p align="center">
@@ -280,6 +281,15 @@ See [`sword/README.md`](sword/README.md) for the full install and
 train → extract → analyse recipe. Training scales linearly with corpus size;
 a 20 M-patch multi-cohort run finishes in about three hours on four H200
 GPUs, and every downstream analysis runs on a single CPU/GPU.
+
+## 📜 License
+
+Paladin is provided under the
+[PENN Academic Software License Agreement for Paladin](LICENSE). The license
+permits internal research and non-commercial use subject to its complete terms;
+the license text is controlling. Third-party models and source datasets,
+including H-optimus-0, TCGA, CPTAC, and HEST, remain subject to their respective
+upstream terms.
 
 ## 🙏 Acknowledgments
 
