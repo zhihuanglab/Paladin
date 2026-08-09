@@ -13,8 +13,10 @@ aligned reference tumor annotation from the
 repository, shows the exact inference command, and visualizes:
 
 1. the H&E WSI and reference tumor mask;
-2. mean absolute CNV across all 4,033 CNV features for every tissue patch; and
-3. signed patch-level CNV for a selected gene (`TP53` by default).
+2. mean absolute CNV and signed `TP53` CNV;
+3. mean absolute DNA methylation across 7,387 CpG features;
+4. `CDX2` spatial RNA and `hsa-miR-21-5p` miRNA; and
+5. `PanCK` CODEX protein-marker abundance.
 
 The tumor mask is an external reference annotation, not a Paladin prediction
 and not part of the default output H5. Its original 224 px tile labels are
@@ -34,5 +36,7 @@ The large `.svs`, `.Paladin.h5`, and annotation data files are intentionally
 excluded from Git. For a private Hugging Face repository, authenticate first
 with `hf auth login`.
 
-These predictions are model outputs for research visualization. They are not
-measured spatial CNV assays and should not be interpreted as clinical results.
+CNV, methylation, and miRNA are bulk-trained heads; their patch maps are
+model-derived spatial predictions, whereas spatial RNA and CODEX protein are
+patch-level spatial heads. These predictions are model outputs for research
+visualization, not measured spatial assays or clinical results.

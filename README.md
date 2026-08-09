@@ -93,12 +93,19 @@ The executed
 [`TCGA_COAD_CNV_demo.ipynb`](examples/TCGA_COAD_CNV_demo.ipynb) notebook uses
 the same representative COAD slide as the reference CNV analysis. It shows the
 inference command, validates the H5 schema, and presents the H&E WSI alongside
-an external reference tumor mask, patch-level mean absolute CNV across all
-4,033 CNV features, and a user-selected signed CNV gene (`TP53` by default).
-The tumor mask is included for spatial context and is not a Paladin prediction
-or part of the default output H5.
+an external reference tumor mask and representative maps for CNV, DNA
+methylation, spatial RNA, miRNA, and CODEX protein. The displayed features are
+`TP53` CNV, `CDX2` spatial RNA, `hsa-miR-21-5p`, and `PanCK`, together with
+mean absolute CNV and methylation burdens. The tumor mask is included for
+spatial context and is not a Paladin prediction or part of the default output
+H5.
 
-![TCGA-COAD Paladin CNV example](examples/figures/tcga_coad_cnv_example.png)
+![TCGA-COAD Paladin spatial multi-omics example](examples/figures/tcga_coad_multiomics_example.png)
+
+CNV, methylation, and miRNA are bulk-trained heads, so their patch maps are
+model-derived spatial predictions and `slide_values` remains their primary
+output. Spatial RNA and CODEX protein are patch-level spatial heads. All maps
+show model-space values rather than assay-native units.
 
 The 2.76 GB SVS, validated Paladin H5, and tumor-annotation provenance files
 are versioned under
