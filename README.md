@@ -20,8 +20,8 @@ directly from a raw whole-slide image (WSI).
 ## 🌐 Code, Model Weights & Spatial Omics Maps
 
 - **[GitHub · Paladin](https://github.com/zhihuanglab/Paladin)** is the
-  canonical source for code, documentation, executable examples, and the
-  Paladin checkpoint through Git LFS.
+  private canonical repository for code, documentation, and executable
+  examples. Model weights are not stored in Git.
 - **[Hugging Face · Paladin model](https://huggingface.co/zhihuanglab/Paladin)**
   mirrors the Paladin checkpoint and stores versioned large example assets.
   Hugging Face downloads require an approved access request and authentication.
@@ -51,9 +51,16 @@ The pipeline:
 ## 🚀 Quick Start
 
 ```bash
-git lfs install
-git lfs pull --include="weights/Paladin/Paladin.pth"
 pip install -r requirements.txt
+
+# Request access at https://huggingface.co/zhihuanglab/Paladin first.
+# After manual approval, authenticate and download the Paladin assets.
+hf auth login
+hf download zhihuanglab/Paladin \
+  weights/Paladin/Paladin.pth \
+  weights/Paladin/Paladin.json \
+  weights/Paladin/omics_names.json \
+  --local-dir .
 
 # Download the gated H-optimus-0 encoder after accepting its access terms.
 hf download bioptimus/H-optimus-0 config.json pytorch_model.bin \
@@ -219,10 +226,10 @@ with h5py.File("outputs/slide.Paladin.h5", "r") as h5:
 pip install -r requirements.txt
 ```
 
-The system OpenSlide library is also required. The Paladin checkpoint is
-versioned with Git LFS at `weights/Paladin/Paladin.pth` and mirrored in the
-[Hugging Face model repository](https://huggingface.co/zhihuanglab/Paladin).
-Run the Git LFS commands in Quick Start if your clone contains only the pointer.
+The system OpenSlide library is also required. The Paladin checkpoint is not
+stored in Git. Request access to the gated
+[Hugging Face model repository](https://huggingface.co/zhihuanglab/Paladin),
+wait for manual approval, and then use the download command in Quick Start.
 
 H-optimus-0 is not stored in this repository. Before the first run, request
 access to the gated
@@ -235,7 +242,7 @@ hf download bioptimus/H-optimus-0 config.json pytorch_model.bin \
   --local-dir weights/H-optimus-0
 ```
 
-Verify the bundled Paladin weight:
+Verify the downloaded Paladin weight:
 
 ```bash
 sha256sum -c WEIGHTS.sha256
