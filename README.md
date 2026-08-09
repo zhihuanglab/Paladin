@@ -9,10 +9,11 @@ directly from a raw whole-slide image (WSI).
 ## 🔗 Project repositories
 
 - [GitHub](https://github.com/zhihuanglab/Paladin) is the canonical source for
-  code, documentation, and executable examples.
-- [Hugging Face](https://huggingface.co/zhihuanglab/Paladin) stores the Paladin
-  checkpoint and versioned example assets. Large WSI and H5 files are not
-  duplicated in Git.
+  code, documentation, executable examples, and the Paladin checkpoint through
+  Git LFS.
+- [Hugging Face](https://huggingface.co/zhihuanglab/Paladin) mirrors the Paladin
+  checkpoint and stores versioned large example assets. Large WSI and H5 files
+  are not duplicated in Git.
 
 ## 🎬 Overview
 
@@ -35,15 +36,9 @@ The pipeline:
 ## 🚀 Quick Start
 
 ```bash
+git lfs install
+git lfs pull --include="weights/Paladin/Paladin.pth"
 pip install -r requirements.txt
-
-# Download the Paladin checkpoint and its exact configuration/vocabulary.
-hf auth login  # only needed when the HF repository requires authentication
-hf download zhihuanglab/Paladin \
-  weights/Paladin/Paladin.pth \
-  weights/Paladin/Paladin.json \
-  weights/Paladin/omics_names.json \
-  --local-dir .
 
 # Download the gated H-optimus-0 encoder after accepting its access terms.
 hf download bioptimus/H-optimus-0 config.json pytorch_model.bin \
@@ -174,10 +169,10 @@ with h5py.File("outputs/slide.Paladin.h5", "r") as h5:
 pip install -r requirements.txt
 ```
 
-The system OpenSlide library is also required. Paladin weights are hosted in
-the [Hugging Face model repository](https://huggingface.co/zhihuanglab/Paladin)
-rather than duplicated in Git; the Quick Start command downloads them into the
-paths expected by `infer.py`.
+The system OpenSlide library is also required. The Paladin checkpoint is
+versioned with Git LFS at `weights/Paladin/Paladin.pth` and mirrored in the
+[Hugging Face model repository](https://huggingface.co/zhihuanglab/Paladin).
+Run the Git LFS commands in Quick Start if your clone contains only the pointer.
 
 H-optimus-0 is not stored in this repository. Before the first run, request
 access to the gated
