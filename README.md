@@ -1,19 +1,32 @@
 <h1 align="center">Paladin: A foundation model for pathomics</h1>
 
+<p align="center">
+  <a href="https://github.com/zhihuanglab/Paladin"><img src="https://img.shields.io/badge/GitHub-Code-181717?logo=github&logoColor=white" alt="GitHub code"></a>
+  <a href="https://huggingface.co/zhihuanglab/Paladin"><img src="https://img.shields.io/badge/Hugging_Face-Model_Weights-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face model weights"></a>
+  <a href="https://huggingface.co/datasets/zhihuanglab/Paladin_TCGA_CPTAC_omics"><img src="https://img.shields.io/badge/Hugging_Face-TCGA_%26_CPTAC_Maps-FF9D00?logo=huggingface&logoColor=black" alt="Hugging Face TCGA and CPTAC spatial omics maps"></a>
+</p>
+
+<p align="center">
+  <strong>Source code · Model weights · Ready-to-use spatial omics maps</strong>
+</p>
+
 > *“The Paladin, also known as the Knight of Light, is an incarnation of a
 > warrior of light that has been blessed by the spirits.”*
 
 Paladin is an end-to-end pipeline that predicts spatial and slide-level omics
 directly from a raw whole-slide image (WSI).
 
-## 🔗 Project repositories
+## 🌐 Code, Model Weights & Spatial Omics Maps
 
-- [GitHub](https://github.com/zhihuanglab/Paladin) is the canonical source for
-  code, documentation, executable examples, and the Paladin checkpoint through
-  Git LFS.
-- [Hugging Face](https://huggingface.co/zhihuanglab/Paladin) mirrors the Paladin
-  checkpoint and stores versioned large example assets. Large WSI and H5 files
-  are not duplicated in Git.
+- **[GitHub · Paladin](https://github.com/zhihuanglab/Paladin)** is the
+  canonical source for code, documentation, executable examples, and the
+  Paladin checkpoint through Git LFS.
+- **[Hugging Face · Paladin model](https://huggingface.co/zhihuanglab/Paladin)**
+  mirrors the Paladin checkpoint and stores versioned large example assets.
+  Large WSI and H5 files are not duplicated in Git.
+- **[Hugging Face · TCGA/CPTAC spatial omics maps](https://huggingface.co/datasets/zhihuanglab/Paladin_TCGA_CPTAC_omics)**
+  distributes released patch-level Paladin inference results as ready-to-use
+  `.Paladin.h5` files.
 
 ## 🎬 Overview
 
@@ -92,6 +105,34 @@ are versioned under
 [`examples/tcga_coad/`](https://huggingface.co/zhihuanglab/Paladin/tree/main/examples/tcga_coad)
 on Hugging Face. See [`examples/README.md`](examples/README.md) for usage and
 data-handling details.
+
+## 🗺️ Download TCGA & CPTAC Spatial Omics Maps
+
+> **Ready-to-use predictions:** Paladin-inferred TCGA and CPTAC spatial omics
+> maps are distributed through the
+> **[Paladin_TCGA_CPTAC_omics dataset](https://huggingface.co/datasets/zhihuanglab/Paladin_TCGA_CPTAC_omics)**.
+> You can analyze the released `.Paladin.h5` files directly without rerunning
+> WSI inference.
+
+Download the complete released collection with the Hugging Face CLI:
+
+```bash
+hf download zhihuanglab/Paladin_TCGA_CPTAC_omics \
+  --repo-type dataset \
+  --local-dir Paladin_TCGA_CPTAC_omics
+```
+
+For a smaller download, select a cohort or individual file. For example:
+
+```bash
+hf download zhihuanglab/Paladin_TCGA_CPTAC_omics \
+  --repo-type dataset \
+  --include "CPTAC/cptac_coad/*.Paladin.h5" \
+  --local-dir Paladin_TCGA_CPTAC_omics
+```
+
+Every prediction follows the H5 layout below, so the same analysis code works
+for newly inferred slides and downloaded TCGA/CPTAC maps.
 
 ## 📦 Output H5 Layout
 
