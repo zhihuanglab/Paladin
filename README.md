@@ -242,12 +242,6 @@ hf download bioptimus/H-optimus-0 config.json pytorch_model.bin \
   --local-dir weights/H-optimus-0
 ```
 
-Verify the downloaded Paladin weight:
-
-```bash
-sha256sum -c WEIGHTS.sha256
-```
-
 ## 🗡️ Sword: turn Paladin predictions into spatial-multi-omic structure
 
 > *“A hero is only as good as his weapon.”
